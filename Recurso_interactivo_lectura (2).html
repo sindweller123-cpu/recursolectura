@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lectura Viva · Recurso interactivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#1C4A3D;--pine-d:#143A30;--amber:#E0962B;--amber-d:#C9821F;--cream:#F6F2E9;--ink:#23292B;--muted:#6B726D;--card:#FFFFFF;--ok:#2E9E5B;--okbg:#E6F4EC;--no:#D1543A;--nobg:#FBE9E4;--literal:#5E8A78;--inferencial:#C7892F;--critico:#A2492F;--line:#E7E2D6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:"Nunito",system-ui,sans-serif;background:#dcd8cd;color:var(--ink);display:flex;justify-content:center}
+#shell{width:100%;max-width:460px;min-height:100vh;background:var(--cream);display:flex;flex-direction:column;position:relative;box-shadow:0 0 40px rgba(0,0,0,.12);overflow:hidden}
+.bar{background:var(--pine);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:11px;position:sticky;top:0;z-index:10}
+.bar .back{background:rgba(255,255,255,.16);border:none;color:#fff;width:36px;height:36px;border-radius:11px;font-size:1.3rem;cursor:pointer;display:none;align-items:center;justify-content:center;flex:none}
+.bar .back.show{display:flex}
+.bar .bt{flex:1;min-width:0}.bar .bt b{display:block;font-size:1rem;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .bt span{font-size:.7rem;color:rgba(255,255,255,.7);font-weight:600}
+.bar .pill{background:var(--amber);color:#3a2600;font-weight:800;font-size:.74rem;padding:5px 10px;border-radius:999px;flex:none}
+.content{flex:1;padding:18px 16px 34px;overflow-y:auto}
+.hero{background:linear-gradient(150deg,var(--pine),var(--pine-d));color:#fff;border-radius:20px;padding:24px 20px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(224,150,43,.4),transparent 70%)}
+.hero .eyebrow{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:800;margin-bottom:7px}
+.hero h1{font-size:1.8rem;font-weight:900;line-height:1.05;margin-bottom:7px}
+.hero p{font-size:.9rem;color:rgba(255,255,255,.85);font-weight:600;position:relative}
+.phase-h{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pine);font-weight:800;margin:6px 4px 11px;display:flex;align-items:center;gap:9px}
+.phase-h::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--amber)}
+.act{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:transform .12s;border-left:5px solid var(--pine)}
+.act:active{transform:scale(.985)}
+.act.literal{border-left-color:var(--literal)}.act.inferencial{border-left-color:var(--inferencial)}.act.critico{border-left-color:var(--critico)}
+.act .num{font-size:1.55rem;font-weight:900;color:var(--pine);min-width:32px;text-align:center}
+.act.literal .num{color:var(--literal)}.act.inferencial .num{color:var(--inferencial)}.act.critico .num{color:var(--critico)}
+.act .info{flex:1}.act .tg{font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:#fff;background:var(--pine);padding:3px 8px;border-radius:999px;display:inline-block;margin-bottom:5px}
+.act.literal .tg{background:var(--literal)}.act.inferencial .tg{background:var(--inferencial)}.act.critico .tg{background:var(--critico)}
+.act .ti{font-size:1.02rem;font-weight:800;line-height:1.15}.act .go{color:var(--amber);font-size:1.3rem;font-weight:900}
+.foot-note{text-align:center;font-size:.72rem;color:var(--muted);font-weight:600;margin-top:16px;padding:0 10px;line-height:1.5}
+/* step */
+.step-head{margin-bottom:16px}
+.fase{display:inline-block;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:var(--amber-d);background:#FBEFD9;padding:5px 11px;border-radius:999px;margin-bottom:10px}
+.prog{display:flex;align-items:center;gap:9px}
+.prog .pbar{flex:1;height:7px;background:#e7e2d6;border-radius:99px;overflow:hidden}
+.prog .pfill{height:100%;background:var(--amber);border-radius:99px;transition:width .3s}
+.prog .ptx{font-size:.74rem;font-weight:800;color:var(--muted);flex:none}
+.stt{font-size:1.32rem;font-weight:900;line-height:1.2;margin-bottom:12px}
+.stp{font-size:1.04rem;line-height:1.6;color:#33393B;font-weight:600}
+.bigcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;margin-bottom:8px}
+.passage{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:8px}
+.passage .pl{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.passage .pl::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--amber)}
+.passage p{font-size:1.05rem;line-height:1.7;color:#2c3331;font-weight:600}
+.consigna{font-size:.96rem;font-weight:800;color:var(--pine);background:#fff;border:1px dashed var(--amber);border-radius:14px;padding:13px 15px;margin-bottom:16px}
+.q{font-size:1.16rem;font-weight:800;line-height:1.3;margin-bottom:15px}
+.opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:10px;font-size:1rem;font-weight:700;color:var(--ink);cursor:pointer;font-family:inherit;transition:border-color .12s,background .12s}
+.opt:active{transform:scale(.99)}
+.opt .mk{width:25px;height:25px;border-radius:50%;border:2px solid #cfd6d1;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;color:#fff}
+.opt.correct{border-color:var(--ok);background:var(--okbg)}.opt.correct .mk{background:var(--ok);border-color:var(--ok)}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}.opt.wrong .mk{background:var(--no);border-color:var(--no)}
+.opt.dim{opacity:.55}.opt[disabled]{cursor:default}
+.fb{border-radius:14px;padding:13px 15px;font-size:.94rem;font-weight:700;margin:2px 0 14px;display:none}
+.fb.show{display:block}.fb.good{background:var(--okbg);color:#1d6e3f}.fb.bad{background:var(--nobg);color:#9c3520}
+.fb .ft{font-weight:900;display:block;margin-bottom:2px}
+.cloze{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;font-size:1.08rem;line-height:2.3;margin-bottom:8px;color:#2c3331;font-weight:600}
+.blank select{font-family:inherit;font-size:1rem;font-weight:800;color:var(--pine);background:#FFF7E8;border:2px solid var(--amber);border-radius:10px;padding:4px 7px;cursor:pointer;text-align:center}
+.blank.ok select{background:var(--okbg);border-color:var(--ok);color:#1d6e3f}
+.blank.no select{background:var(--nobg);border-color:var(--no);color:#9c3520}
+/* AR */
+.ar-card{background:linear-gradient(150deg,#1f5446,#143A30);color:#fff;border-radius:20px;padding:24px 20px;margin-bottom:8px;text-align:center}
+.ar-card .stt{color:#fff}.ar-card .stp{color:rgba(255,255,255,.86)}
+.ar-badge{display:inline-block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#3a2600;background:var(--amber);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.qr-wrap{background:#fff;border-radius:16px;padding:16px;margin:18px auto 16px;width:188px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qr-wrap .qr{width:150px;height:150px;display:block}
+.qr-label{font-size:.78rem;font-weight:800;color:var(--pine)}
+/* Padlet */
+.wall{background:#EFE9DC;border-radius:16px;padding:14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;min-height:90px}
+.note{flex:1 1 calc(50% - 10px);min-width:120px;border-radius:10px;padding:12px 12px 14px;font-size:.9rem;font-weight:700;color:#3a3a2e;box-shadow:1px 2px 5px rgba(0,0,0,.1);position:relative;line-height:1.35}
+.note:nth-child(odd){transform:rotate(-1.2deg)}.note:nth-child(even){transform:rotate(1deg)}
+.mine-tag{position:absolute;top:-8px;right:8px;font-size:.6rem;font-weight:800;background:var(--pine);color:#fff;padding:2px 7px;border-radius:999px;letter-spacing:.04em}
+.postbox{display:flex;flex-direction:column;gap:10px}
+.postbox textarea{font-family:inherit;font-size:1rem;font-weight:600;border:2px solid var(--line);border-radius:13px;padding:12px 14px;resize:vertical;background:#fff;color:var(--ink)}
+.postbox textarea:focus{outline:none;border-color:var(--amber)}
+.btn{display:block;width:100%;background:var(--amber);color:#3a2600;border:none;border-radius:14px;padding:15px;font-size:1.04rem;font-weight:900;cursor:pointer;font-family:inherit;transition:background .12s,transform .12s;text-align:center;text-decoration:none}
+.btn:active{transform:scale(.99)}.btn:disabled{background:#e0dccf;color:#a7a99e;cursor:default}
+.btn.ghost{background:transparent;color:var(--pine);border:2px solid var(--pine)}
+.btn.green{background:var(--pine);color:#fff}.btn.amber{background:var(--amber)}
+.btnrow{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.result{text-align:center;padding:30px 10px}
+.result .medal{width:96px;height:96px;border-radius:50%;background:linear-gradient(150deg,var(--amber),var(--amber-d));margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;box-shadow:0 10px 24px rgba(224,150,43,.35)}
+.result h2{font-size:1.55rem;font-weight:900;margin-bottom:10px}
+.result .enc{font-size:1.04rem;font-weight:700;color:var(--pine);margin-bottom:24px}
+@media(max-width:380px){.hero h1{font-size:1.55rem}.q,.stt{font-size:1.08rem}.note{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div id="shell">
+<header class="bar"><button class="back" id="back" aria-label="Volver">‹</button><div class="bt"><b id="barTitle">Lectura Viva</b><span id="barSub">Recurso interactivo</span></div><div class="pill" id="barPill">6 actividades</div></header>
+<main class="content" id="app"></main>
+</div>
+<script>
+if(window.NodeList && !NodeList.prototype.forEach){NodeList.prototype.forEach=Array.prototype.forEach;}
+const ACT = [{"n": 1, "tag": "Lectura intensiva", "color": "base", "titulo": "Completar textos", "steps": [{"tipo": "texto", "fase": "Inicio", "titulo": "¿Qué vamos a hacer?", "body": "Vamos a reconocer cómo es un cuento fantástico y a completar una historia. Usaremos realidad aumentada y un muro para compartir ideas. ¡Empecemos!"}, {"tipo": "lectura", "fase": "Fase I · Fundamentación (Encuentros 1-2)", "titulo": "Lee el cuento", "body": "En lo profundo del bosque vivía un zorro que sabía hablar. Una mañana encontró una llave dorada que brillaba entre las hojas secas. La llave abría una puerta escondida en el tronco de un árbol muy antiguo. El zorro, con mucho cuidado, giró la llave y la puerta se abrió despacio."}, {"tipo": "ar", "fase": "Realidad aumentada", "titulo": "Da vida al personaje", "body": "Escanea este código con la app Quiver y observa cómo el zorro del cuento cobra vida en 3D sobre tu mesa.", "app": "Quiver", "qr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiCAIAAADS3EjhAAAFCUlEQVR4nO3dsZHbOhRAUa9n23Arv4FfrxtwKy6EThUhge48kDon3ZGWonQHAd8AX9d1/QBKP6cvAJ5PZpCTGeRkBjmZQU5mkJMZ5GQGOZlBTmaQkxnkZAY5mUFOZpCTGeRkBjmZQU5mkJMZ5L53Xvzr///edR2H+Pv7z+Kv68+7fu3azp3cueYdU/93ys73azWDnMwgJzPIyQxyMoOczCAnM8jJDHIyg9zWFMjazlPzztS8xfq1JkhO0H1eqxnkZAY5mUFOZpCTGeRkBjmZQU5mkJMZ5MIpkLXnTRh82iRH53m/DasZ5GQGOZlBTmaQkxnkZAY5mUFOZpCTGeTGpkDuqDsRZmeSY2dmovtEvLKaQU5mkJMZ5GQGOZlBTmaQkxnkZAY5mUHOFMjbTE1UdHuBmBF5F6sZ5GQGOZlBTmaQkxnkZAY5mUFOZpCTGeTGpkCeN0Nw5sksU+fU7Hjeb8NqBjmZQU5mkJMZ5GQGOZlBTmaQkxnkZAa5cApkaobgjj5tP49P+21YzSAnM8jJDHIyg5zMICczyMkMcjKDnMwgtzUF8rw9Gzpn7hTS/V+/jVdWM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIbU2BTO0zsfN/u7mHM3fd2LkbZ06urHUn4Oy8s9UMcjKDnMwgJzPIyQxyMoOczCAnM8jJDHJf13VFb/1pUwI7piZmOlP3uZt62WE1g5zMICczyMkMcjKDnMwgJzPIyQxyMoPc1hTImRMGU7MaZ069dKZ23ehmRDpWM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIHToFcuaODp82u3BHZ95nqxnkZAY5mUFOZpCTGeRkBjmZQU5mkJMZ5L67t57aOWNqDuDM+YOpyZW1M8/l6aaLrGaQkxnkZAY5mUFOZpCTGeRkBjmZQU5mkAunQHacudvH2pmTHDvvvPa8z2svELgxmUFOZpCTGeRkBjmZQU5mkJMZ5GQGua0TYXacOedx5h4VvMvU2TpWM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIHToFsrZzjkl3Bsod96hYO3Ni5sxvcM1qBjmZQU5mkJMZ5GQGOZlBTmaQkxnkZAa5rSkQu1+8mppNOfN8nDPZCwQeS2aQkxnkZAY5mUFOZpCTGeRkBjmZQe5758VTz9SnTE1FdLtf7LjjqT1TrGaQkxnkZAY5mUFOZpCTGeRkBjmZQU5mkNuaArFXxKszZxemzm05825MsZpBTmaQkxnkZAY5mUFOZpCTGeRkBjmZQW5rCmTtzCf9O5MNO3tyTJ0IMzWNccdzarprtppBTmaQkxnkZAY5mUFOZpCTGeRkBjmZQS6cAlm747P8qQmSHWfejSlTk0lWM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIjU2B3NGZe4Gsfdrkys63sLZzVVYzyMkMcjKDnMwgJzPIyQxyMoOczCAnM8iZAnmbbkZkbWrOY+okmjOvas1qBjmZQU5mkJMZ5GQGOZlBTmaQkxnkZAa5sSmQqbM5pnT7akztULI2tY/ImefUWM0gJzPIyQxyMoOczCAnM8jJDHIyg5zMIBdOgZz5PH7H1E4SO6amMda6e9XtquJEGDiazCAnM8jJDHIyg5zMICczyMkMcjKD3Nd1XdPXAA9nNYOczCAnM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIyQxyMoOczCAnM8jJDHIyg5zMICczyP0Dt1B6pugZNIQAAAAASUVORK5CYII=", "url": "https://quivervision.com"}, {"tipo": "completar", "fase": "Fase II · Práctica guiada (Nivel literal)", "consigna": "Completa la historia. Toca cada espacio y elige la palabra correcta.", "partes": ["Había una vez una niña llamada ", {"opts": ["Lucía", "mesa", "correr"], "sol": 0}, " que vivía cerca del ", {"opts": ["río", "lápiz", "jueves"], "sol": 0}, ". Cada mañana caminaba hasta la ", {"opts": ["escuela", "nube", "sopa"], "sol": 0}, " para aprender cosas nuevas. Lo que más le gustaba era ", {"opts": ["leer", "dormir", "gritar"], "sol": 0}, " cuentos bajo un árbol grande."]}, {"tipo": "padlet", "fase": "Fase III · Aplicación creativa (Encuentros 7-8)", "titulo": "Muro colaborativo", "consigna": "Escribe el final que TÚ le pondrías a la historia del zorro y la puerta secreta.", "ph": "Mi final sería...", "ej": ["Detrás de la puerta había un jardín mágico.", "El zorro encontró a su familia perdida."]}, {"tipo": "texto", "fase": "Cierre", "titulo": "¡Lo lograste! 🎉", "body": "Reconociste cómo es un cuento fantástico, completaste la historia y creaste tu propio final."}]}, {"n": 2, "tag": "Lectura intensiva", "color": "base", "titulo": "Discriminar información", "steps": [{"tipo": "texto", "fase": "Inicio", "titulo": "¿Qué vamos a hacer?", "body": "Aprenderemos a separar la información que SÍ pertenece a un tema de la que no. ¡Pon mucha atención!"}, {"tipo": "lectura", "fase": "Fase I · Conceptualización (Encuentros 1-2)", "titulo": "Lee sobre el río", "body": "El río Caguán nace en la montaña y recorre toda la región. Sus aguas dan vida a los cultivos y a los animales. Muchas familias dependen de él para pescar y sembrar."}, {"tipo": "discriminar", "fase": "Fase II · Práctica comparativa (Encuentros 3-4)", "consigna": "Lee estas oraciones sobre el río. Una NO tiene relación con las demás. ¿Cuál es?", "opciones": ["El río Caguán es muy importante para la región.", "En el río nadan muchos peces.", "Los niños juegan a la orilla del río.", "A María le gusta el helado de chocolate."], "sol": 3, "fb": "Esa oración habla de un postre, no del río. Las demás sí describen el río."}, {"tipo": "padlet", "fase": "Fase III · Comprensión avanzada (Encuentros 5-6)", "titulo": "Muro colaborativo", "consigna": "Escribe una oración que SÍ hable del río Caguán.", "ph": "En el río...", "ej": ["En el río se reflejan los árboles.", "El agua del río es muy fría."]}, {"tipo": "ar", "fase": "Realidad aumentada", "titulo": "Observa la estructura", "body": "Usa la app Assemblr y escanea el código para ver en 3D cómo se organiza un texto.", "app": "Assemblr", "qr": "data:image/png;base64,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", "url": "https://www.assemblrworld.com"}, {"tipo": "texto", "fase": "Cierre", "titulo": "¡Muy bien! ✨", "body": "Aprendiste a distinguir qué información pertenece a un tema y cuál no."}]}, {"n": 3, "tag": "Lectura intensiva", "color": "base", "titulo": "Cuento descriptivo", "steps": [{"tipo": "texto", "fase": "Inicio", "titulo": "¿Qué vamos a hacer?", "body": "Descubriremos cómo las palabras nos ayudan a ver, oír y oler lo que cuenta una historia."}, {"tipo": "lectura", "fase": "Fase I · Fundamentación (Encuentros 1-2)", "titulo": "Lee y siente la mañana", "body": "La mañana en la vereda era fresca. El cielo se veía azul y despejado. Se escuchaba el canto alegre de los pájaros y olía a tierra mojada. Las flores amarillas brillaban con el rocío."}, {"tipo": "ar", "fase": "Realidad aumentada", "titulo": "Entra a la escena", "body": "Escanea con Quiver y observa la mañana del cuento en realidad aumentada: el cielo, las flores y los pájaros.", "app": "Quiver", "qr": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiCAIAAADS3EjhAAAFCUlEQVR4nO3dsZHbOhRAUa9n23Arv4FfrxtwKy6EThUhge48kDon3ZGWonQHAd8AX9d1/QBKP6cvAJ5PZpCTGeRkBjmZQU5mkJMZ5GQGOZlBTmaQkxnkZAY5mUFOZpCTGeRkBjmZQU5mkJMZ5L53Xvzr///edR2H+Pv7z+Kv68+7fu3azp3cueYdU/93ys73azWDnMwgJzPIyQxyMoOczCAnM8jJDHIyg9zWFMjazlPzztS8xfq1JkhO0H1eqxnkZAY5mUFOZpCTGeRkBjmZQU5mkJMZ5MIpkLXnTRh82iRH53m/DasZ5GQGOZlBTmaQkxnkZAY5mUFOZpCTGeTGpkDuqDsRZmeSY2dmovtEvLKaQU5mkJMZ5GQGOZlBTmaQkxnkZAY5mUHOFMjbTE1UdHuBmBF5F6sZ5GQGOZlBTmaQkxnkZAY5mUFOZpCTGeTGpkCeN0Nw5sksU+fU7Hjeb8NqBjmZQU5mkJMZ5GQGOZlBTmaQkxnkZAa5cApkaobgjj5tP49P+21YzSAnM8jJDHIyg5zMICczyMkMcjKDnMwgtzUF8rw9Gzpn7hTS/V+/jVdWM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIbU2BTO0zsfN/u7mHM3fd2LkbZ06urHUn4Oy8s9UMcjKDnMwgJzPIyQxyMoOczCAnM8jJDHJf13VFb/1pUwI7piZmOlP3uZt62WE1g5zMICczyMkMcjKDnMwgJzPIyQxyMoPc1hTImRMGU7MaZ069dKZ23ehmRDpWM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIHToFcuaODp82u3BHZ95nqxnkZAY5mUFOZpCTGeRkBjmZQU5mkJMZ5L67t57aOWNqDuDM+YOpyZW1M8/l6aaLrGaQkxnkZAY5mUFOZpCTGeRkBjmZQU5mkAunQHacudvH2pmTHDvvvPa8z2svELgxmUFOZpCTGeRkBjmZQU5mkJMZ5GQGua0TYXacOedx5h4VvMvU2TpWM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIHToFsrZzjkl3Bsod96hYO3Ni5sxvcM1qBjmZQU5mkJMZ5GQGOZlBTmaQkxnkZAa5rSkQu1+8mppNOfN8nDPZCwQeS2aQkxnkZAY5mUFOZpCTGeRkBjmZQe5758VTz9SnTE1FdLtf7LjjqT1TrGaQkxnkZAY5mUFOZpCTGeRkBjmZQU5mkNuaArFXxKszZxemzm05825MsZpBTmaQkxnkZAY5mUFOZpCTGeRkBjmZQW5rCmTtzCf9O5MNO3tyTJ0IMzWNccdzarprtppBTmaQkxnkZAY5mUFOZpCTGeRkBjmZQS6cAlm747P8qQmSHWfejSlTk0lWM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIjU2B3NGZe4Gsfdrkys63sLZzVVYzyMkMcjKDnMwgJzPIyQxyMoOczCAnM8iZAnmbbkZkbWrOY+okmjOvas1qBjmZQU5mkJMZ5GQGOZlBTmaQkxnkZAa5sSmQqbM5pnT7akztULI2tY/ImefUWM0gJzPIyQxyMoOczCAnM8jJDHIyg5zMIBdOgZz5PH7H1E4SO6amMda6e9XtquJEGDiazCAnM8jJDHIyg5zMICczyMkMcjKD3Nd1XdPXAA9nNYOczCAnM8jJDHIyg5zMICczyMkMcjKDnMwgJzPIyQxyMoOczCAnM8jJDHIyg5zMICczyP0Dt1B6pugZNIQAAAAASUVORK5CYII=", "url": "https://quivervision.com"}, {"tipo": "pregunta", "fase": "Fase II · Nivel sensorial (Encuentros 5-6)", "p": "¿Qué palabra del texto describe un SONIDO?", "opts": ["El canto de los pájaros", "El cielo azul", "Las flores"], "sol": 0, "fb": "El canto es algo que se escucha: es un sonido."}, {"tipo": "pregunta", "fase": "Fase II · Nivel sensorial (Encuentros 5-6)", "p": "¿Qué describe un OLOR en el texto?", "opts": ["La tierra mojada", "Las flores amarillas", "El cielo despejado"], "sol": 0, "fb": "«Olía a tierra mojada» describe un olor."}, {"tipo": "pregunta", "fase": "Fase III · Nivel estructural (Encuentros 7-8)", "p": "¿De qué color eran las flores?", "opts": ["Amarillas", "Rojas", "Azules"], "sol": 0, "fb": "El texto dice «flores amarillas»."}, {"tipo": "padlet", "fase": "Fase IV · Nivel temático (Encuentros 9-10)", "titulo": "Muro colaborativo", "consigna": "Pega una palabra que describa algo que se VE, se OYE o se HUELE.", "ph": "Una palabra...", "ej": ["brillante", "susurro", "perfume"]}, {"tipo": "texto", "fase": "Cierre", "titulo": "¡Excelente! 🌸", "body": "Aprendiste a reconocer las palabras que describen sonidos, olores y colores."}]}, {"n": 4, "tag": "Nivel literal", "color": "literal", "titulo": "Comprensión literal", "steps": [{"tipo": "texto", "fase": "Inicio", "titulo": "¿Qué vamos a hacer?", "body": "Vamos a leer una historia y a encontrar la información que el texto dice de forma clara y directa."}, {"tipo": "lectura", "fase": "Fase I · Conceptualización (Encuentros 1-3)", "titulo": "Lee «El tesoro de Don Tomás»", "body": "Martín vivía en una vereda cerca del río Caguán. Cada mañana, antes de ir a la escuela, ayudaba a su abuelo Tomás a darles de comer a las gallinas. Un día, su abuelo le entregó una vieja caja de madera y le dijo: «Aquí guardo mi tesoro más valioso, cuídalo bien». Martín, emocionado, pensó que adentro habría monedas de oro. Pero cuando la abrió, solo encontró un cuaderno lleno de semillas y unas hojas escritas a mano. Al principio se sintió decepcionado. Su abuelo sonrió y le explicó: «Esas semillas alimentaron a nuestra familia durante años, y en ese cuaderno está todo lo que aprendí sobre la tierra». Esa tarde, Martín sembró su primera semilla. Con el tiempo entendió que el verdadero tesoro no era el oro, sino el conocimiento y el trabajo de su abuelo."}, {"tipo": "pregunta", "fase": "Fase II · Práctica guiada (Nivel literal)", "p": "¿Cómo se llama el niño de la historia?", "opts": ["Martín", "Tomás", "Lucía"], "sol": 0, "fb": "El texto lo dice al inicio: Martín."}, {"tipo": "pregunta", "fase": "Fase II · Práctica guiada (Nivel literal)", "p": "¿Cerca de qué vivía Martín?", "opts": ["Del río Caguán", "Del mar", "De la ciudad"], "sol": 0, "fb": "«Martín vivía en una vereda cerca del río Caguán»."}, {"tipo": "pregunta", "fase": "Fase II · Práctica guiada (Nivel literal)", "p": "¿Qué había dentro de la caja de madera?", "opts": ["Un cuaderno y semillas", "Monedas de oro", "Un juguete"], "sol": 0, "fb": "Encontró un cuaderno lleno de semillas y hojas escritas."}, {"tipo": "pregunta", "fase": "Fase II · Práctica guiada (Nivel literal)", "p": "¿Qué hacía Martín cada mañana antes de la escuela?", "opts": ["Ayudaba con las gallinas", "Jugaba fútbol", "Veía televisión"], "sol": 0, "fb": "Ayudaba a su abuelo a darles de comer a las gallinas."}, {"tipo": "padlet", "fase": "Fase III · Elaboración del resumen (Encuentros 6-8)", "titulo": "Muro colaborativo", "consigna": "Escribe un resumen corto de la historia, con tus propias palabras.", "ph": "La historia trata de...", "ej": ["Un niño que recibe un cofre de su abuelo.", "Martín aprende que el saber vale más que el oro."]}, {"tipo": "texto", "fase": "Fase IV · Cierre y metacognición", "titulo": "¡Muy bien! 📖", "body": "Encontraste la información explícita del texto: personajes, lugares y acciones."}]}, {"n": 5, "tag": "Nivel inferencial", "color": "inferencial", "titulo": "Comprensión inferencial", "steps": [{"tipo": "texto", "fase": "Inicio", "titulo": "¿Qué vamos a hacer?", "body": "Ahora vamos más allá: descubriremos lo que el texto NO dice directamente, pero que podemos deducir."}, {"tipo": "lectura", "fase": "Fase I · Conceptualización (Encuentro 1)", "titulo": "Vuelve a leer la historia", "body": "Martín vivía en una vereda cerca del río Caguán. Cada mañana, antes de ir a la escuela, ayudaba a su abuelo Tomás a darles de comer a las gallinas. Un día, su abuelo le entregó una vieja caja de madera y le dijo: «Aquí guardo mi tesoro más valioso, cuídalo bien». Martín, emocionado, pensó que adentro habría monedas de oro. Pero cuando la abrió, solo encontró un cuaderno lleno de semillas y unas hojas escritas a mano. Al principio se sintió decepcionado. Su abuelo sonrió y le explicó: «Esas semillas alimentaron a nuestra familia durante años, y en ese cuaderno está todo lo que aprendí sobre la tierra». Esa tarde, Martín sembró su primera semilla. Con el tiempo entendió que el verdadero tesoro no era el oro, sino el conocimiento y el trabajo de su abuelo."}, {"tipo": "pregunta", "fase": "Fase II · Práctica guiada inferencial (Encuentros 2-3)", "p": "¿Por qué Martín se sintió decepcionado al abrir la caja?", "opts": ["Esperaba oro y encontró semillas", "La caja estaba vacía", "No le gustaban las gallinas"], "sol": 0, "fb": "Él pensaba que habría monedas de oro, por eso se decepcionó."}, {"tipo": "pregunta", "fase": "Fase II · Práctica guiada inferencial (Encuentros 2-3)", "p": "¿Qué quiso decir el abuelo al llamar «tesoro» a las semillas?", "opts": ["Que el conocimiento vale más que el oro", "Que las semillas eran de oro", "Que la caja era muy vieja"], "sol": 0, "fb": "El abuelo valora el conocimiento y el esfuerzo, no el dinero."}, {"tipo": "pregunta", "fase": "Fase III · Síntesis de la idea (Encuentros 4-5)", "p": "¿Por qué Martín sembró una semilla esa tarde?", "opts": ["Entendió el valor de lo que le dio su abuelo", "Tenía hambre", "Su abuelo lo obligó"], "sol": 0, "fb": "Comprendió el mensaje de su abuelo y quiso empezar."}, {"tipo": "pregunta", "fase": "Fase III · Síntesis de la idea (Encuentros 4-5)", "p": "¿Qué podemos suponer sobre el abuelo Tomás?", "opts": ["Aprendió mucho trabajando la tierra", "Era muy rico en dinero", "No quería a Martín"], "sol": 0, "fb": "Sus enseñanzas vienen de años de trabajo con la tierra."}, {"tipo": "padlet", "fase": "Fase III · Aplicación (Encuentros 4-5)", "titulo": "Muro colaborativo", "consigna": "¿Qué crees que pasó DESPUÉS con Martín? Escribe tu idea.", "ph": "Yo creo que después...", "ej": ["Martín cultivó muchas plantas.", "Llegó a enseñarle a otros niños."]}, {"tipo": "texto", "fase": "Fase IV · Evaluación integrada (Encuentros 6-7)", "titulo": "¡Excelente! 💡", "body": "Dedujiste información que no estaba escrita directamente. ¡Eso es leer entre líneas!"}]}, {"n": 6, "tag": "Nivel crítico", "color": "critico", "titulo": "Comprensión crítica", "steps": [{"tipo": "texto", "fase": "Inicio", "titulo": "¿Qué vamos a hacer?", "body": "El nivel más alto: vamos a dar nuestra opinión y a juzgar la historia con argumentos."}, {"tipo": "lectura", "fase": "Fase I · Conceptualización (Encuentro 1)", "titulo": "Lee con mirada crítica", "body": "Martín vivía en una vereda cerca del río Caguán. Cada mañana, antes de ir a la escuela, ayudaba a su abuelo Tomás a darles de comer a las gallinas. Un día, su abuelo le entregó una vieja caja de madera y le dijo: «Aquí guardo mi tesoro más valioso, cuídalo bien». Martín, emocionado, pensó que adentro habría monedas de oro. Pero cuando la abrió, solo encontró un cuaderno lleno de semillas y unas hojas escritas a mano. Al principio se sintió decepcionado. Su abuelo sonrió y le explicó: «Esas semillas alimentaron a nuestra familia durante años, y en ese cuaderno está todo lo que aprendí sobre la tierra». Esa tarde, Martín sembró su primera semilla. Con el tiempo entendió que el verdadero tesoro no era el oro, sino el conocimiento y el trabajo de su abuelo."}, {"tipo": "pregunta", "fase": "Fase II · Práctica guiada crítica (Encuentros 2-3)", "p": "¿Cuál es el mensaje principal de la historia?", "opts": ["El verdadero valor está en el conocimiento y el esfuerzo", "Hay que buscar oro para ser feliz", "No hay que ayudar a los abuelos"], "sol": 0, "fb": "La historia enseña que el saber y el trabajo valen más que las riquezas."}, {"tipo": "pregunta", "fase": "Fase II · Práctica guiada crítica (Encuentros 2-3)", "p": "¿Para qué crees que el autor escribió esta historia?", "opts": ["Para enseñar que el conocimiento es valioso", "Para hablar solo de gallinas", "Para vender semillas"], "sol": 0, "fb": "El autor quiere transmitir una enseñanza sobre el valor del conocimiento."}, {"tipo": "pregunta", "fase": "Fase III · Aplicación del juicio (Encuentros 4-6)", "p": "¿El abuelo tomó una buena decisión al darle ese «tesoro» a Martín?", "opts": ["Sí, le dejó algo que le servirá toda la vida", "No, porque Martín quería oro", "No, porque las semillas no sirven"], "sol": 0, "fb": "Le entregó conocimiento, que es un regalo duradero y útil."}, {"tipo": "padlet", "fase": "Fase III · Producción del juicio (Encuentros 4-6)", "titulo": "Muro colaborativo", "consigna": "¿Estás de acuerdo con el abuelo? Escribe tu opinión y POR QUÉ.", "ph": "Yo opino que... porque...", "ej": ["Sí, porque aprender nos sirve siempre.", "El conocimiento no se gasta como el oro."]}, {"tipo": "ar", "fase": "Realidad aumentada", "titulo": "Crea tu escena", "body": "Con la app Assemblr crea tu propia escena del cuento en 3D y compártela con tu clase.", "app": "Assemblr", "qr": "data:image/png;base64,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", "url": "https://www.assemblrworld.com"}, {"tipo": "texto", "fase": "Fase IV · Cierre y reflexión (Encuentros 7-8)", "titulo": "¡Lo lograste! 🏆", "body": "Diste tu opinión con argumentos y juzgaste la historia. ¡Llegaste al nivel crítico!"}]}];
+let actIdx=null, stepIdx=0;
+const walls={};
+const NOTE_COLORS=['#FFF3C4','#D7EBD6','#FAD9D0','#D6E6F2','#EAD9F2'];
+const appEl=document.getElementById('app');
+const backBtn=document.getElementById('back');
+const elTitle=document.getElementById('barTitle');
+const elSub=document.getElementById('barSub');
+const elPill=document.getElementById('barPill');
+
+backBtn.addEventListener('click',function(){ if(actIdx===null) return; if(stepIdx>0){stepIdx--;render();} else {actIdx=null;render();} });
+
+function setBar(){
+  if(actIdx===null){ elTitle.textContent='Lectura Viva'; elSub.textContent='Recurso interactivo'; elPill.textContent='6 actividades'; backBtn.classList.remove('show'); }
+  else { const a=ACT[actIdx]; elTitle.textContent=a.titulo; elSub.textContent='Actividad '+a.n; elPill.textContent=a.tag; backBtn.classList.add('show'); }
+}
+function render(){ setBar(); appEl.scrollTop=0; if(actIdx===null) return renderHome(); renderStep(); }
+
+function renderHome(){
+  let c1='',c2='';
+  ACT.forEach(function(a,i){
+    const card='<div class="act '+a.color+'" onclick="openAct('+i+')"><div class="num">'+('0'+a.n).slice(-2)+'</div><div class="info"><span class="tg">'+a.tag+'</span><div class="ti">'+a.titulo+'</div></div><div class="go">›</div></div>';
+    if(i<3) c1+=card; else c2+=card;
+  });
+  appEl.innerHTML='<div class="hero"><div class="eyebrow">El celular que enseña</div><h1>Lectura Viva</h1><p>Aprende a comprender lo que lees, paso a paso, desde tu celular.</p></div>'+
+    '<div class="phase-h">Fase A · Lectura intensiva</div>'+c1+
+    '<div class="phase-h" style="margin-top:18px">Fase B · Niveles de comprensión</div>'+c2+
+    '<p class="foot-note">Recurso interactivo de la propuesta «Del distractor al recurso didáctico».<br>I.E. Rural Villa Carmona · Sandra Patricia Quimbaya Pérez</p>';
+}
+window.openAct=function(i){ actIdx=i; stepIdx=0; render(); };
+window.goHome=function(){ actIdx=null; render(); };
+window.nextStep=function(){ stepIdx++; render(); };
+
+function renderStep(){
+  const a=ACT[actIdx];
+  if(stepIdx>=a.steps.length) return renderDone(a);
+  const s=a.steps[stepIdx];
+  const prog=Math.round(stepIdx/a.steps.length*100);
+  const head='<div class="step-head"><span class="fase">'+(s.fase||'')+'</span><div class="prog"><div class="pbar"><div class="pfill" style="width:'+prog+'%"></div></div><div class="ptx">'+(stepIdx+1)+'/'+a.steps.length+'</div></div></div>';
+  let body='', footer='';
+  if(s.tipo==='texto'){ body='<div class="bigcard"><h2 class="stt">'+s.titulo+'</h2><p class="stp">'+s.body+'</p></div>'; footer='<button class="btn" onclick="nextStep()">Continuar</button>'; }
+  else if(s.tipo==='lectura'){ body='<h2 class="stt">'+s.titulo+'</h2><div class="passage"><div class="pl">Lee con atención</div><p>'+s.body+'</p></div>'; footer='<button class="btn" onclick="nextStep()">Continuar</button>'; }
+  else if(s.tipo==='ar'){ body=arCard(s); footer='<button class="btn" onclick="nextStep()">Continuar</button>'; }
+  else if(s.tipo==='pregunta'){ body=qBody(s); footer='<button class="btn" id="cont" disabled onclick="nextStep()">Continuar</button>'; }
+  else if(s.tipo==='completar'){ body=clozeBody(s); footer='<button class="btn" id="cont" onclick="checkCloze()">Revisar</button>'; }
+  else if(s.tipo==='discriminar'){ body=discBody(s); footer='<button class="btn" id="cont" disabled onclick="nextStep()">Continuar</button>'; }
+  else if(s.tipo==='padlet'){ body=padletBody(s); footer='<button class="btn" onclick="nextStep()">Continuar</button>'; }
+  appEl.innerHTML=head+body+'<div class="fb" id="fb"></div>'+footer;
+}
+
+function arCard(s){ return '<div class="ar-card"><span class="ar-badge">Realidad aumentada</span><h2 class="stt">'+s.titulo+'</h2><p class="stp">'+s.body+'</p><div class="qr-wrap"><img src="'+s.qr+'" alt="Código QR" class="qr"><span class="qr-label">Escanea con la app '+s.app+'</span></div><a class="btn green" href="'+s.url+'" target="_blank" rel="noopener">Abrir '+s.app+'</a></div>'; }
+
+function qBody(s){ let o=''; s.opts.forEach(function(x,k){ o+='<button class="opt" data-k="'+k+'" onclick="answerQ('+k+')"><span class="mk"></span><span>'+x+'</span></button>'; }); return '<div class="q">'+s.p+'</div><div id="opts">'+o+'</div>'; }
+window.answerQ=function(k){
+  const s=ACT[actIdx].steps[stepIdx];
+  const btns=document.querySelectorAll('#opts .opt'); btns.forEach(function(b){b.setAttribute('disabled','');});
+  const good=k===s.sol;
+  btns.forEach(function(b){ const bk=+b.dataset.k; if(bk===s.sol){b.classList.add('correct');b.querySelector('.mk').textContent='✓';} else if(bk===k){b.classList.add('wrong');b.querySelector('.mk').textContent='✕';} else b.classList.add('dim'); });
+  const fb=document.getElementById('fb'); fb.className='fb show '+(good?'good':'bad'); fb.innerHTML='<span class="ft">'+(good?'¡Muy bien! ✨':'Casi... vuelve a leer 📖')+'</span>'+s.fb;
+  document.getElementById('cont').disabled=false;
+};
+
+function discBody(s){ let o=''; s.opciones.forEach(function(x,k){ o+='<button class="opt" data-k="'+k+'" onclick="answerDisc('+k+')"><span class="mk"></span><span>'+x+'</span></button>'; }); return '<div class="consigna">'+s.consigna+'</div><div id="opts">'+o+'</div>'; }
+window.answerDisc=function(k){
+  const s=ACT[actIdx].steps[stepIdx];
+  const btns=document.querySelectorAll('#opts .opt'); btns.forEach(function(b){b.setAttribute('disabled','');});
+  const good=k===s.sol;
+  btns.forEach(function(b){ const bk=+b.dataset.k; if(bk===s.sol){b.classList.add('correct');b.querySelector('.mk').textContent='✓';} else if(bk===k){b.classList.add('wrong');b.querySelector('.mk').textContent='✕';} else b.classList.add('dim'); });
+  const fb=document.getElementById('fb'); fb.className='fb show '+(good?'good':'bad'); fb.innerHTML='<span class="ft">'+(good?'¡Correcto! ✨':'Casi 📖')+'</span>'+s.fb;
+  document.getElementById('cont').disabled=false;
+};
+
+function clozeBody(s){
+  let html='';
+  s.partes.forEach(function(part){
+    if(typeof part==='string'){ html+=part; }
+    else{ let o='<option value="-1">elige…</option>'; part.opts.forEach(function(x,k){o+='<option value="'+k+'">'+x+'</option>';}); html+='<span class="blank" data-sol="'+part.sol+'"><select onchange="this.parentNode.classList.remove(\'ok\',\'no\')">'+o+'</select></span>'; }
+  });
+  return '<div class="consigna">'+s.consigna+'</div><div class="cloze">'+html+'</div>';
+}
+window.checkCloze=function(){
+  const blanks=document.querySelectorAll('.blank'); let ok=0, filled=true;
+  blanks.forEach(function(b){ const sel=b.querySelector('select'); const v=+sel.value; const sol=+b.dataset.sol; if(v===-1){filled=false;return;} if(v===sol){b.classList.add('ok');b.classList.remove('no');ok++;} else {b.classList.add('no');b.classList.remove('ok');} });
+  const fb=document.getElementById('fb');
+  if(!filled){ fb.className='fb show bad'; fb.innerHTML='<span class="ft">¡Espera! 🤔</span>Faltan espacios por completar.'; return; }
+  fb.className='fb show '+(ok===blanks.length?'good':'bad'); fb.innerHTML='<span class="ft">'+(ok===blanks.length?'¡Perfecto! 🎉':'¡Buen intento! 💪')+'</span>Acertaste '+ok+' de '+blanks.length+'.';
+  const btn=document.getElementById('cont'); btn.textContent='Continuar'; btn.onclick=window.nextStep;
+};
+
+function padletBody(s){
+  const ej=(s.ej||[]); let notes='';
+  ej.forEach(function(t,i){ notes+=noteCard(t,i,false); });
+  const mine=(walls[actIdx]||[]); mine.forEach(function(n,i){ notes+=noteCard(n,ej.length+i,true); });
+  return '<h2 class="stt">'+s.titulo+'</h2><div class="consigna">'+s.consigna+'</div><div class="wall">'+notes+'</div><div class="postbox"><textarea id="noteInput" rows="2" placeholder="'+(s.ph||'Escribe aquí...')+'"></textarea><button class="btn amber" onclick="postNote()">Pegar en el muro</button></div>';
+}
+function noteCard(t,i,mine){ const c=NOTE_COLORS[i%NOTE_COLORS.length]; return '<div class="note" style="background:'+c+'">'+(mine?'<span class="mine-tag">Tú</span>':'')+t+'</div>'; }
+window.postNote=function(){
+  const ta=document.getElementById('noteInput'); const t=(ta.value||'').trim(); if(!t) return;
+  if(!walls[actIdx]) walls[actIdx]=[]; walls[actIdx].push(t); render();
+};
+
+function renderDone(a){
+  const hasNext=actIdx<ACT.length-1;
+  appEl.innerHTML='<div class="result"><div class="medal">🏆</div><h2>¡Actividad completa!</h2><div class="enc">Terminaste «'+a.titulo+'». ¡Buen trabajo!</div><div class="btnrow"><button class="btn" onclick="openAct('+actIdx+')">Repetir actividad</button>'+(hasNext?'<button class="btn green" onclick="openAct('+(actIdx+1)+')">Siguiente actividad ›</button>':'')+'<button class="btn ghost" onclick="goHome()">Volver al inicio</button></div></div>';
+}
+render();
+</script>
+</body>
+</html>
